@@ -193,36 +193,6 @@ keyboard:
 redragon-k617 --dry-run effect sine-wave --color 00ff00
 ```
 
-## Pulsing red wave (experimental)
-
-```sh
-# 10 second demo, then restore the previous effect
-redragon-k617 snake
-
-# run until Ctrl+C
-redragon-k617 snake --seconds 0
-
-# slower or faster wave
-redragon-k617 snake --speed 1.8
-```
-
-The effect is a thick red two-hump standing wave. It uses the real key centres
-from `Cfg.ini` and normalises against the leftmost and rightmost key centres, so
-it stays centred and includes the spacebar, Escape, left Ctrl and right Ctrl. At one phase the two inner humps touch the top while the centre
-and the two ends touch the bottom; at the opposite phase it flips. A quadrature
-single-arch term keeps the shape continuously rolling, so it never pauses on a
-flat line and never stops at the extremes. Every key outside the band stays
-off. The band edge has a small smooth thickness
-variation so it looks slightly distressed instead of laser-cut.
-
-`--speed` is in radians per second and accepts high values (up to 120) for a
-very fast wave. `--fps 30` or `--fps 60` looks smoother than 15.
-
-This command streams report-8 per-key frames, which is the non-vendor path.
-Report 8 can reset some K617 firmware revisions. It is deliberately a separate
-explicit command, not part of the safe GUI or default effect paths. Keep the
-first runs short and unplug/replug the keyboard if it disappears.
-
 ## How it works
 
 The keyboard exposes a vendor HID interface (interface 1, usage page `0xFF00`,
